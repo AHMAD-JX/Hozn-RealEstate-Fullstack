@@ -1,3 +1,18 @@
+import {
+  Heart,
+  MapPin,
+  Map,
+  Grid2x2,
+  ArrowUpRight,
+  Search,
+  BedDouble,
+  UserRound,
+  House,
+  Wallet,
+  X,
+  MessageCircle,
+} from "lucide-react";
+import villa from "../public/assets/images/media/img_26.jpg";
 import React, { useState as state, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import L from "leaflet";
@@ -153,119 +168,248 @@ function App() {
         (!kind || kind === h.kind) &&
         (!max || h.price <= +max),
   );
+  const [sort, setSort] = state("");
+  if (sort)
+    list.sort((a, b) => (a.price - b.price) * (sort === "low" ? 1 : -1));
+  const reset = () => {
+    C("");
+    T("");
+    B("");
+    setSort("");
+  };
+  const browse = (type = "") => {
+    reset();
+    T(type);
+    M("Explore");
+  };
+  const open = (h) => {
+    D(h);
+    R("");
+  };
+  const savedOnly = mode === "Saved";
   return (
     <main>
       <header>
-        <strong>⌂ EstateNest</strong>
+        <button className="brand" onClick={() => browse()}>
+          <svg
+            width="34"
+            height="36"
+            viewBox="0 0 34 36"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+          >
+            <path d="M2 32V15L17 3l15 12v17H16V21l8-6M9 32V18l10-8" />
+          </svg>
+          EstateNest
+        </button>
         <nav>
-          {["Explore", "Saved", "Map", "Agent"].map((m) => (
+          {["", "Buy", "Rent"].map((k) => (
             <button
-              className={mode === m ? "on" : ""}
-              key={m}
-              onClick={() => M(m)}
+              key={k}
+              className={mode === "Explore" && kind === k ? "active" : ""}
+              onClick={() => browse(k)}
             >
-              {m}
-              {m === "Saved" ? " " + saved.length : ""}
+              {k || "Explore"}
             </button>
           ))}
+          <button
+            className={mode === "Map" ? "active" : ""}
+            onClick={() => M("Map")}
+          >
+            Map
+          </button>
         </nav>
+        <button
+          className="saved"
+          aria-pressed={savedOnly}
+          onClick={() => M("Saved")}
+        >
+          <Heart fill={savedOnly ? "currentColor" : "none"} />
+          Saved {saved.length || ""}
+        </button>
+        <button className="primary agent" onClick={() => M("Agent")}>
+          <UserRound /> Agent
+        </button>
       </header>
       {mode === "Agent" ? (
-        <Agent refresh={refresh} />
+        <div className="desk">
+          <small>ESTATENEST / GHANA</small>
+          <h1>Agent workspace</h1>
+          <Agent refresh={refresh} />
+        </div>
       ) : (
         <>
-          <small>GHANA　 /　 PROPERTY COLLECTION</small>
-          <h1>
-            {mode === "Saved"
-              ? "Compare saved homes"
-              : "Where will you call home?"}
-          </h1>
-          {mode !== "Saved" && (
-            <section>
-              <select
-                aria-label="Location"
-                value={city}
-                onChange={(e) => C(e.target.value)}
-              >
-                <option value="">All cities</option>
-                {Object.keys(coords).map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
-              <select
-                aria-label="Listing type"
-                value={kind}
-                onChange={(e) => T(e.target.value)}
-              >
-                <option value="">Rent or buy</option>
-                <option>Rent</option>
-                <option>Buy</option>
-              </select>
-              <input
-                type="number"
-                min="0"
-                placeholder="Max budget (GH₵)"
-                value={max}
-                onChange={(e) => B(e.target.value)}
-              />
-              <button
-                onClick={() => {
-                  B("");
-                  C("");
-                  T("");
-                }}
-              >
-                Clear filters
-              </button>
-            </section>
+          {mode === "Explore" && (
+            <div
+              className="hero"
+              style={{
+                backgroundImage:
+                  "linear-gradient(90deg,#071e19c9,transparent 85%),url(" +
+                  villa +
+                  ")",
+              }}
+            >
+              <small>REAL ESTATE IN GHANA</small>
+              <h1>
+                Find your place
+                <br />
+                to call <em>home.</em>
+              </h1>
+              <p>Explore homes to rent or buy across Ghana.</p>
+            </div>
           )}
-          {mode === "Map" && <MapView homes={list} pick={C} />}
-          <p>
-            {list.length} sample homes · Illustrative photos · Demo bookings
-            only
-          </p>
-          {!list.length &&
-            (mode === "Saved"
-              ? "Tap a heart to compare homes here."
-              : "Try a different city or budget.")}
-          <div className="grid">
-            {list.map((h) => (
-              <article key={h.id}>
-                <img src={"/photo/" + h.pic} alt={h.area + " sample home"} />
-                <button
-                  className="heart"
-                  aria-label={"Save " + h.area}
-                  aria-pressed={saved.includes(h.id)}
-                  onClick={() => {
-                    const next = saved.includes(h.id)
-                      ? saved.filter((i) => i !== h.id)
-                      : [...saved, h.id];
-                    S(next);
-                    localStorage.nest = JSON.stringify(next);
-                  }}
-                >
-                  {saved.includes(h.id) ? "♥" : "♡"}
+          {!savedOnly && (
+            <form
+              className="search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                document
+                  .getElementById("results")
+                  .scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              <label>
+                <MapPin />
+                <span>
+                  Location
+                  <select value={city} onChange={(e) => C(e.target.value)}>
+                    <option value="">All cities</option>
+                    {Object.keys(coords).map((c) => (
+                      <option key={c}>{c}</option>
+                    ))}
+                  </select>
+                </span>
+              </label>
+              <label>
+                <House />
+                <span>
+                  Listing type
+                  <select value={kind} onChange={(e) => T(e.target.value)}>
+                    <option value="">Rent or buy</option>
+                    <option>Rent</option>
+                    <option>Buy</option>
+                  </select>
+                </span>
+              </label>
+              <label>
+                <Wallet />
+                <span>
+                  Max budget (GH₵)
+                  <input
+                    type="number"
+                    min="0"
+                    placeholder="Any price"
+                    value={max}
+                    onChange={(e) => B(e.target.value)}
+                  />
+                </span>
+              </label>
+              <button className="primary">
+                <Search />
+                Search
+              </button>
+            </form>
+          )}
+          <section id="results">
+            <div className="toolbar">
+              <h2>
+                {savedOnly
+                  ? "Saved homes"
+                  : city
+                    ? "Homes in " + city
+                    : kind === "Rent"
+                      ? "Homes for rent"
+                      : kind
+                        ? "Homes for sale"
+                        : "Explore homes"}
+              </h2>
+              {!savedOnly && (max || kind || city) && (
+                <button onClick={reset}>
+                  Reset <X />
                 </button>
-                <aside>{h.kind === "Rent" ? "For rent" : "For sale"}</aside>
-                <h2>
-                  {h.area}, {h.city}
-                </h2>
-                {h.beds} bedrooms
-                <hr />
-                <footer>
-                  <b>{money(h)}</b>
+              )}
+              <select
+                aria-label="Sort homes"
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+              >
+                <option value="">Featured</option>
+                <option value="low">Lowest price</option>
+                <option value="high">Highest price</option>
+              </select>
+              {!savedOnly && (
+                <button
+                  className="switch"
+                  onClick={() => M(mode === "Map" ? "Explore" : "Map")}
+                >
+                  {mode === "Map" ? (
+                    <>
+                      <Grid2x2 />
+                      Grid
+                    </>
+                  ) : (
+                    <>
+                      <Map />
+                      Map view
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+            {mode === "Map" && <MapView homes={list} pick={C} />}
+            {!list.length && (
+              <p>
+                {savedOnly
+                  ? "Save homes with the heart icon to compare them here."
+                  : "No matches. Try another city or budget."}
+              </p>
+            )}
+            <div className="grid">
+              {list.map((h) => (
+                <article key={h.id}>
                   <button
+                    className="photo"
+                    onClick={() => open(h)}
+                    aria-label={"View " + h.area}
+                  >
+                    <img src={"/photo/" + h.pic} alt={h.area} />
+                    <aside>{h.kind === "Rent" ? "For rent" : "For sale"}</aside>
+                  </button>
+                  <button
+                    className="heart"
+                    aria-label={"Save " + h.area}
+                    aria-pressed={saved.includes(h.id)}
                     onClick={() => {
-                      D(h);
-                      R("");
+                      const next = saved.includes(h.id)
+                        ? saved.filter((i) => i !== h.id)
+                        : [...saved, h.id];
+                      S(next);
+                      localStorage.nest = JSON.stringify(next);
                     }}
                   >
-                    View ↗
+                    <Heart
+                      fill={saved.includes(h.id) ? "currentColor" : "none"}
+                    />
                   </button>
-                </footer>
-              </article>
-            ))}
-          </div>
+                  <button className="info" onClick={() => open(h)}>
+                    <strong>
+                      {h.area}, {h.city}
+                    </strong>
+                    <ArrowUpRight />
+                  </button>
+                  <div className="meta">
+                    <BedDouble />
+                    {h.beds} bedrooms <b>{money(h)}</b>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <footer>
+              EstateNest Ghana　 /　 {list.length} sample homes · Illustrative
+              photos · Demo bookings only
+            </footer>
+          </section>
         </>
       )}
       {detail && (
@@ -275,56 +419,64 @@ function App() {
           }}
           onCancel={() => D(null)}
         >
-          <button style={{ float: "right" }} onClick={() => D(null)}>
-            Close
+          <button className="close" aria-label="Close" onClick={() => D(null)}>
+            <X />
           </button>
-          <h2>{detail.area}</h2>
-          <img src={"/photo/" + detail.pic} alt="Sample home" />
-          <p>
-            {detail.city} · {detail.beds} bedrooms · {money(detail)}
-          </p>
-          <a
-            href={
-              "https://wa.me/?text=" +
-              encodeURIComponent(
-                "I’m interested in the EstateNest demo home in " +
-                  detail.area +
-                  " at " +
-                  money(detail),
-              )
-            }
-          >
-            Share enquiry via WhatsApp ↗
-          </a>
-          <h3>Request a demo viewing</h3>
-          {receipt || (
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                try {
-                  const [t] = await api("tour", {
-                    id: detail.id,
-                    day: e.target.day.value,
-                  });
-                  R(
-                    "Demo request #" +
-                      t.id +
-                      " pending. No real appointment booked.",
-                  );
-                } catch (e) {
-                  alert(e.message);
-                }
-              }}
+          <img src={"/photo/" + detail.pic} alt={detail.area} />
+          <div className="details">
+            <small>{detail.kind === "Rent" ? "FOR RENT" : "FOR SALE"}</small>
+            <h2>
+              {detail.area}, {detail.city}
+            </h2>
+            <div className="meta">
+              <BedDouble />
+              {detail.beds} bedrooms<b>{money(detail)}</b>
+            </div>
+            <a
+              href={
+                "https://wa.me/?text=" +
+                encodeURIComponent(
+                  "I’m interested in the EstateNest demo home in " +
+                    detail.area +
+                    " at " +
+                    money(detail),
+                )
+              }
             >
-              <input
-                type="date"
-                name="day"
-                required
-                min={new Date(Date.now() + 86400000).toISOString().slice(0, 10)}
-              />
-              <button>Request viewing</button>
-            </form>
-          )}
+              <MessageCircle /> Share enquiry via WhatsApp
+            </a>
+            <h3>Request a demo viewing</h3>
+            {receipt || (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  try {
+                    const [t] = await api("tour", {
+                      id: detail.id,
+                      day: e.target.day.value,
+                    });
+                    R(
+                      "Demo request #" +
+                        t.id +
+                        " pending. No real appointment booked.",
+                    );
+                  } catch (e) {
+                    alert(e.message);
+                  }
+                }}
+              >
+                <input
+                  type="date"
+                  name="day"
+                  required
+                  min={new Date(Date.now() + 86400000)
+                    .toISOString()
+                    .slice(0, 10)}
+                />
+                <button>Request viewing</button>
+              </form>
+            )}
+          </div>
         </dialog>
       )}
     </main>

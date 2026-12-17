@@ -2,14 +2,16 @@
   "name": "estatenest",
   "private": true,
   "scripts": {
-    "build": "esbuild app.jsx --bundle --minify --outfile=public/app.js --loader:.png=file",
+    "build": "esbuild app.jsx --bundle --minify --outfile=public/app.js --loader:.png=file --loader:.woff2=dataurl --loader:.jpg=file",
     "start": "node server.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
+    "@fontsource-variable/manrope": "^5.3.2",
     "esbuild": "^0.28.2",
     "express": "^5.3.0",
     "leaflet": "^1.9.4",
+    "lucide-react": "^1.94.0",
     "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
