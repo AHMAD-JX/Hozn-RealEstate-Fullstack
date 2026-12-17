@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f7f0;
+  color: #143c32;
+  font: 15px Arial;
+}
+main {
+  width: min(1200px, 92%);
+  margin: auto;
+  padding-bottom: 60px;
+}
+header,
+footer,
+section,
+form,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  justify-content: space-between;
+}
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid #ccd4ca;
+  margin-bottom: 55px;
+}
+strong {
+  font: bold 29px Georgia;
+  letter-spacing: -1px;
+}
+button,
+select,
+input {
+  font: inherit;
+  border: 1px solid #dde2dd;
+  border-radius: 30px;
+  padding: 12px 18px;
+  background: white;
+  color: inherit;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+.on,
+button:hover {
+  background: #134d3f;
+  color: white;
+}
+nav button {
+  background: none;
+  color: inherit;
+  border: none;
+}
+small {
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+h1,
+h2 {
+  font: normal clamp(42px, 5vw, 78px)/1 Georgia;
+  letter-spacing: -0.045em;
+  margin: 18px 0 30px;
+}
+h2 {
+  font-size: 26px;
+  margin: 18px 0 7px;
+}
+section > * {
+  flex: 1;
+  min-width: 160px;
+}
+p {
+  margin: 28px 0 18px;
+  color: #53655b;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+}
+article,
+dialog {
+  position: relative;
+  background: white;
+  border-radius: 20px;
+  padding: 13px 13px 18px;
+  max-width: 460px;
+}
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border-radius: 13px;
+}
+.heart,
+aside {
+  position: absolute;
+  top: 26px;
+  background: white;
+  color: #143c32;
+  border-radius: 40px;
+}
+.heart {
+  right: 26px;
+  font-size: 24px;
+  padding: 6px 11px;
+}
+aside {
+  left: 26px;
+  padding: 9px 15px;
+}
+hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 18px 0 12px;
+}
+dialog {
+  width: 95%;
+  border: none;
+  padding: 24px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #08261fb3;
+}
+a {
+  color: inherit;
+}
+form {
+  margin: 16px 0;
+}
+#map {
+  height: 340px;
+  border-radius: 18px;
+}
+#map img {
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+@media (max-width: 620px) {
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding: 10px;
+  }
+  header {
+    margin-bottom: 30px;
+  }
+}

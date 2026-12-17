@@ -1,0 +1,17 @@
+{
+  "name": "estatenest",
+  "private": true,
+  "scripts": {
+    "build": "esbuild app.jsx --bundle --minify --outfile=public/app.js --loader:.png=file",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

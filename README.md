@@ -1,3 +1,25 @@
+# EstateNest Ghana
+
+A Lajjertek portfolio prototype built alongside Ahmad JX’s MIT-licensed Hozn project. The React app and API in ghana/ use illustrative photographs from the original listing assets. All listings and appointments are fictional.
+
+Run locally from the repository root with Node 24.
+
+```sh
+cd ghana
+npm ci
+npm run build
+AGENT_KEY="$(openssl rand -hex 24)"
+export AGENT_KEY
+echo "$AGENT_KEY"
+npm start
+```
+
+Open http://127.0.0.1:3100 and enter the generated key in Agent to manage prices, listing visibility and demo viewing requests. Without a key the agent API stays disabled. Use a single local process with embedded PostgreSQL (PGlite in ghana/.data) or set DATABASE_URL to a dedicated empty PostgreSQL database. Tables and samples are created on startup.
+
+Saved homes stay in the browser. The map needs internet and shows city centres. WhatsApp opens a recipient chooser. No messages or confirmations are sent automatically. Keep this demo local until production authentication, abuse controls and photo permissions are reviewed.
+
+## Original project documentation
+
 # Hozn - Real Estate 🏡🚀
 
 ![GitHub repo size](https://img.shields.io/github/repo-size/AHMAD-JX/Hozn-RealEstate-Fullstack?style=for-the-badge)
